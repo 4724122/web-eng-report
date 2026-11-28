@@ -9,8 +9,7 @@
   titleの保持するデータ型はstring型、初期値は””と定義されている。またユーザーの入力に合わせてsetTitle()が実行されることでtitleに最新の文字列が保持される。handleSubmitで新しいTODOを作成する際、titleの中に保持されている文字列を新しいTODOのタイトルとして利用されている。したがってtitleの役割は入力された文字列をリアルタイムに保持することと、新しいTODOのタイトル生成に使われることである。
   todosの保持するデータ型はTodo[]型(配列)、初期値はinitialTodosと定義されている。またTodo[]配列の中にはidとtitle、completedを保持している。新規TODOの追加時や完了状態の切り替え時にtodosのデータも更新される。その後todosに保持されているデータはTodoListコンポーネントに渡され画面一覧の描画に利用されている。したがってtodosの役割はTodo[]型のデータを保持することと、TODOの一覧を表示するコンポーネントであるTodoListの引数として利用されることである。)
 ## 完了ボタンから画面更新まで
- (TodoItemに入力されているonClick={() => onToggle(todo.id)})というコードにより完了ボタンをクリックされた時、親コンポーネント(App)内にあるtoggleTodoを呼び出すため、onToggle()関数を呼び出す。またこの際どのTODOが押されたかを親に伝えるためにtodo.idを引数として渡す。これにより親コンポーネントにあるtoggleTodo(id)が実行される。toggleTodoではsetTodosが呼ばれ、completedだけを反転させた新しい配列を生成する。この新しい配列が
-
+ (Stateの持ち主はAppという親コンポーネントで、Stateであるtodosは子コンポーネントに渡す際のPropsとして利用される。TodoItemに記述されているonClick={() => onToggle(todo.id)}というコードにより完了ボタンをクリックされた時、親コンポーネント(App)内にあるtoggleTodoを実行するためにonToggle()関数を呼び出す。またこの際どのTODOが押されたかを親に伝えるためにtodo.idを引数として渡す。これにより親コンポーネントにあるtoggleTodo(id)が実行される。toggleTodoではsetTodosが呼ばれ、completedだけを反転させた新しい配列を生成し、todosというStateが更新される。Stateの更新を検知したReactによって再レンダリングされると、todosがPropsとしてまた子コンポーネントに渡され、画面の表示が変わる)
 ## 空白入力を防ぐコードと確認結果
  ( event.preventDefault();の下に以下のコードを入力した。
  コード　→
