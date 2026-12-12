@@ -3,10 +3,15 @@
 (4724122)
 ## ServerとClientの分担図
 (app/todos/page.tsx→Server
+
 components/TodoList.tsx→Server
+
 components/TodoItem.tsx→Server
+
 components/AddTodoForm.tsx→Client
+
 components/ToggleButton.tsx→Client
+
 データベースへ接続したり、データを読み出したり表示を組み立てたりするのがServerの役割である。その為、データベースから取得したデータを利用して見出しやTODOの一覧を表示するのに必要なapp/todos/page.tsxやTodoList.tsx、TodoItem.tsxはサーバ側で動くServerComponentにした。またユーザからの入力を受けたり、クリックに反応したりするのがClientの役割である。その為、titleをStateで保存するAddTodoForm.tsxやクリックに反応してidをConsoleで表示するToggleButton.tsxはブラウザ側で動くClientComponentとして、コードの頭に“use client”;と記載した。
 
 
